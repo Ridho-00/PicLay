@@ -391,7 +391,7 @@ public partial class MainWindow : Window
         OverlayImage.Source = bitmap;
         OverlayImage.Visibility = Visibility.Visible;
         OverlayImage.Opacity = SliderOpacity.Value;
-        BtnToggleVisibility.Content = "Sembunyi";
+        MenuToggleVisibility.Header = "Sembunyikan Foto";
 
         _imagePixelWidth = bitmap.PixelWidth;
         _imagePixelHeight = bitmap.PixelHeight;
@@ -410,7 +410,7 @@ public partial class MainWindow : Window
 
         bool isVisible = OverlayImage.Visibility == Visibility.Visible;
         OverlayImage.Visibility = isVisible ? Visibility.Collapsed : Visibility.Visible;
-        BtnToggleVisibility.Content = isVisible ? "Tampil" : "Sembunyi";
+        MenuToggleVisibility.Header = isVisible ? "Tampilkan Foto" : "Sembunyikan Foto";
     }
 
     private void BtnClear_Click(object sender, RoutedEventArgs e)
@@ -446,11 +446,20 @@ public partial class MainWindow : Window
         }
     }
 
+    private void BtnMenu_Click(object sender, RoutedEventArgs e)
+    {
+        if (BtnMenu.ContextMenu != null)
+        {
+            BtnMenu.ContextMenu.PlacementTarget = BtnMenu;
+            BtnMenu.ContextMenu.IsOpen = true;
+        }
+    }
+
     private void BtnToggleControls_Click(object sender, RoutedEventArgs e)
     {
         bool isExpanded = ControlDrawer.Visibility == Visibility.Visible;
         ControlDrawer.Visibility = isExpanded ? Visibility.Collapsed : Visibility.Visible;
-        BtnToggleControls.Content = isExpanded ? "▾ Atur" : "▴ Atur";
+        MenuToggleControls.Header = isExpanded ? "Tampilkan Pengaturan" : "Sembunyikan Pengaturan";
     }
 
     private void BtnQuickGhost_Click(object sender, RoutedEventArgs e)

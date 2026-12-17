@@ -24,8 +24,8 @@
     <Window.Resources>
         <SolidColorBrush x:Key="CaptionForegroundBrush" Color="#1A1A1A"/>
         <Style x:Key="CaptionButtonStyle" TargetType="Button">
-            <Setter Property="Width" Value="38"/>
-            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="28"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource CaptionForegroundBrush}"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -229,16 +229,12 @@
                     Padding="10,8"
                     Margin="0,0,0,4">
                 <StackPanel>
-                    <!-- Baris 1: Header + Aksi Utama -->
+                    <!-- Baris 1: Header + Menu (≡) + Ghost + Caption Buttons (selalu terlihat, tidak terpotong) -->
                     <Grid Background="Transparent" MouseLeftButtonDown="DragArea_MouseLeftButtonDown">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
@@ -248,71 +244,55 @@
                                Source="pack://application:,,,/Assets/app.ico"
                                Width="18" Height="18"
                                Margin="0,0,6,0"/>
-                        <TextBlock Grid.Column="1"
+                        <Button x:Name="BtnMenu"
+                                Grid.Column="1"
+                                Content="&#xE700;"
+                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                FontSize="12"
+                                Width="28" Height="26"
+                                Padding="0"
+                                Margin="0,0,6,0"
+                                ToolTip="Menu (Buka, Link, Pengaturan, Sembunyi, Hapus)"
+                                Click="BtnMenu_Click">
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="MainActionMenu"
+                                             Placement="Bottom"
+                                             FontFamily="Segoe UI Variable, Segoe UI"
+                                             FontSize="13">
+                                    <MenuItem Header="Buka Gambar (Ctrl+O)" Click="BtnOpen_Click"/>
+                                    <MenuItem Header="Muat dari Link..." Click="BtnToggleUrl_Click"/>
+                                    <MenuItem x:Name="MenuToggleControls" Header="Sembunyikan Pengaturan" Click="BtnToggleControls_Click"/>
+                                    <Separator/>
+                                    <MenuItem x:Name="MenuToggleVisibility" Header="Sembunyikan Foto" Click="BtnToggleVisibility_Click"/>
+                                    <MenuItem Header="Hapus Foto" Click="BtnClear_Click"/>
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        <TextBlock Grid.Column="2"
                                    Text="PicLay"
                                    FontWeight="SemiBold"
                                    VerticalAlignment="Center"/>
-                        <Button Grid.Column="2"
-                                Content="Buka"
-                                Height="26"
-                                Padding="9,0"
-                                Margin="4,0,0,0"
-                                ToolTip="Buka Gambar (Ctrl+O)"
-                                Click="BtnOpen_Click"/>
-                        <Button x:Name="BtnToggleUrl"
-                                Grid.Column="3"
-                                Content="Link"
-                                Height="26"
-                                Padding="9,0"
-                                Margin="4,0,0,0"
-                                ToolTip="Muat Gambar dari Link URL"
-                                Click="BtnToggleUrl_Click"/>
-                        <Button x:Name="BtnToggleControls"
-                                Grid.Column="4"
-                                Content="▴ Atur"
-                                Height="26"
-                                Padding="9,0"
-                                Margin="4,0,0,0"
-                                ToolTip="Tampilkan / Sembunyikan Pengaturan"
-                                Click="BtnToggleControls_Click"/>
                         <Button x:Name="BtnQuickGhost"
-                                Grid.Column="5"
+                                Grid.Column="3"
                                 Content="Ghost"
                                 Style="{DynamicResource AccentButtonStyle}"
                                 Height="26"
-                                Padding="10,0"
-                                Margin="4,0,0,0"
+                                Padding="8,0"
+                                Margin="4,0,4,0"
                                 ToolTip="Aktifkan Ghost Mode / Tembus Klik (Ctrl+Shift+G)"
                                 Click="BtnQuickGhost_Click"/>
-                        <Button x:Name="BtnToggleVisibility"
-                                Grid.Column="6"
-                                Content="Sembunyi"
-                                Height="26"
-                                Padding="9,0"
-                                Margin="4,0,0,0"
-                                ToolTip="Sembunyikan / Tampilkan Foto"
-                                Click="BtnToggleVisibility_Click"/>
-                        <Button x:Name="BtnClear"
-                                Grid.Column="7"
-                                Content="Hapus"
-                                Height="26"
-                                Padding="9,0"
-                                Margin="4,0,0,0"
-                                ToolTip="Hapus Foto"
-                                Click="BtnClear_Click"/>
-                        <Button Grid.Column="8"
+                        <Button Grid.Column="4"
                                 Style="{StaticResource CaptionButtonStyle}"
                                 Content="&#xE921;"
-                                Margin="8,0,0,0"
                                 ToolTip="Minimize"
                                 Click="BtnMinimize_Click"/>
                         <Button x:Name="BtnOverlayMaxRestore"
-                                Grid.Column="9"
+                                Grid.Column="5"
                                 Style="{StaticResource CaptionButtonStyle}"
                                 Content="&#xE922;"
                                 ToolTip="Maximize / Restore"
                                 Click="BtnMaximizeRestore_Click"/>
-                        <Button Grid.Column="10"
+                        <Button Grid.Column="6"
                                 Style="{StaticResource CloseCaptionButtonStyle}"
                                 Content="&#xE8BB;"
                                 ToolTip="Tutup"
